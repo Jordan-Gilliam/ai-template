@@ -139,6 +139,26 @@ eg:
 - Visit [openai](https://platform.openai.com/account/api-keys) to create and copy your API key
 > You can find this in the OpenAI web portal under `API Keys`
 
+### (Optional) Use MiniMax as the Chat LLM
+
+Mercury supports [MiniMax](https://www.minimax.io/) as an alternative chat LLM provider via its OpenAI-compatible API. Document embeddings always use OpenAI (OPENAI_API_KEY is still required), but the Q&A chain can be powered by MiniMax M2.7.
+
+1. Get an API key from [MiniMax](https://www.minimax.io/)
+2. Set the following variables in your `.env.local`:
+
+```bash
+LLM_PROVIDER="minimax"
+MINIMAX_API_KEY="your-minimax-api-key"
+# Optional: override the model (default: MiniMax-M2.7)
+MINIMAX_MODEL_NAME="MiniMax-M2.7"
+```
+
+Available MiniMax models (all with 204K context):
+- `MiniMax-M2.7` (default, most capable)
+- `MiniMax-M2.7-highspeed` (faster)
+- `MiniMax-M2.5`
+- `MiniMax-M2.5-highspeed`
+
 ### 4. Open the `.env.local` file and configure your environment
 
 ```bash
@@ -165,7 +185,8 @@ Open http://localhost:3000 in your browser to view the app.
 
 ## Template Features
 
-- OpenAI API (for generating embeddings and GPT-3 responses)
+- OpenAI API (for generating embeddings and chat responses)
+- [MiniMax](https://www.minimax.io/) as an alternative chat LLM (M2.7 / M2.5, 204K context, OpenAI-compatible)
 - Pinecone
 - Nextjs API Routes (Edge runtime) - streaming
 - Tailwind CSS
